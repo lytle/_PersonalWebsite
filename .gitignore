@@ -1,0 +1,13 @@
+# Migration notes: kept local so they aren't published or served at chancelytle.com
+MIGRATION.md
+
+# HostGator leftovers
+error_log
+cgi-bin/
+.well-known/
+
+# OS and editor cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
