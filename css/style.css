@@ -40,7 +40,7 @@ body {
 
 @font-face {
   font-family: MontrealBold;
-  src: url(../fonts/PPNeueMontreal-Italic.otf);
+  src: url(../fonts/PPNeueMontreal-Book.otf);
 }
 
 @font-face {
@@ -428,7 +428,7 @@ pre {
   display: block;
 }
 #fh5co-work .fh5co-work-item .fh5co-overlay-text h2 {
-	font-family: MontrealBold;
+	font-family: MontrealBold, MontrealMed, "Helvetica Neue", Arial, sans-serif;
 	text-shadow: var(--main-text-color) 0 1px 0;
   padding: 0 !important;
   margin: 0 !important;
