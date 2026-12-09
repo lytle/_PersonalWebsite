@@ -1224,9 +1224,17 @@ a > img.fh5co-align-center {
   .page-speaking .container {
     max-width: 800px;
   }
-  /* reserve a gutter so a long title wraps before it reaches the date
-     instead of stopping a pixel short of it */
+  /* Titles and dates sized to keep every entry on a single line in the 770px
+     column. The size is set by the longest title, Ambient Canvas, which needs
+     705px at 26px against 616px of room; 22px brings it to 597px. The others
+     have 200px or more to spare. The date drops to 16px, which both buys back
+     width and reads as the secondary thing it is. */
+  .page-speaking .fh5co-work-wrap h4 {
+    font-size: 22px;
+    line-height: 32px;
+  }
   .page-speaking .fh5co-work-wrap h4 .pull-right {
+    font-size: 16px;
     margin-left: 1.5em;
   }
 }
