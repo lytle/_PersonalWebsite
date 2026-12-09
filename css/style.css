@@ -1213,3 +1213,18 @@ a > img.fh5co-align-center {
     max-width: 1600px;
   }
 }
+
+/* Speaking / Writing: same page frame as the portfolio, same text measure
+   as before. The container widens so the nav and the left edge line up
+   across the two pages, but each entry is capped at 960px -- exactly the
+   width it had at the old 990px container -- so the prose keeps its ~92
+   character line. Letting it run the full 1600px would be ~154. */
+@media (min-width: 1200px) {
+  .page-speaking .container {
+    width: 94%;
+    max-width: 1600px;
+  }
+  .page-speaking .fh5co-work-wrap {
+    max-width: 960px;
+  }
+}
