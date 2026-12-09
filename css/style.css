@@ -4,16 +4,23 @@
 	--orange-accent: #262A81; /*C8D5BB*/
 	--red-accent: #FB8F8D;
 	--yellow-accent: #FFB004;
+
+	--font-sans: Inter, 'Helvetica Neue', Arial, sans-serif;
+	--font-serif: Newsreader, Georgia, 'Times New Roman', serif;
 }
 
 body {
-  font-family: MontrealMed;
+  font-family: var(--font-sans);
   font-size: 20px;
   line-height: 30px;
   color: var(--main-text-color);
   background: var(--main-bg-color);
-  font-weight: 300;
-  letter-spacing: .05em;
+  /* Inter is drawn for screen at its own default fit: 300 is too light to
+     hold a 20px paragraph, and the .05em tracking was there to open up Neue
+     Montreal. Both go back to what Inter wants. */
+  font-weight: 400;
+  letter-spacing: normal;
+  font-optical-sizing: auto;
 }
 
 ::-webkit-selection {
@@ -31,26 +38,86 @@ body {
   background: var(--main-text-color);
 }
 
-/* Fonts */
+/* Fonts
+
+   Inter (Rasmus Andersson) and Newsreader (Production Type), both under the
+   SIL Open Font License, which permits self-hosting and redistribution.
+   Variable files: one download covers every weight, and the italics are
+   real italics rather than the browser slanting the roman.
+
+   Two subsets each. The latin file is all most visitors fetch; latin-ext
+   only downloads if a page actually uses a character from its range. */
 
 @font-face {
-  font-family: MontrealMed;
-  src: url(../fonts/PPNeueMontreal-Book.otf);
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: MontrealBold;
-  src: url(../fonts/PPNeueMontreal-Book.otf);
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: Signifier;
-  src: url(../fonts/TestSignifier-Regular.otf);
+  font-family: Inter;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/inter-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: SignifierThin;
-  src: url(../fonts/TestSignifier-Thin.otf);
+  font-family: Inter;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/inter-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(../fonts/newsreader-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(../fonts/newsreader-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(../fonts/newsreader-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Newsreader;
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(../fonts/newsreader-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* Videocon additions */
@@ -114,19 +181,21 @@ figure.fh5co-with-caption figcaption {
 h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
   margin: 0 0 20px 0;
   padding: 0;
-  font-family: Signifier;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
   font-weight: 400;
   color: var(--main-text-color);
 }
 
 h1, .h1 {
-  font-family: Signifier;
+  font-family: var(--font-serif);
   font-size: 60px;
   line-height: 72px;
 }
 @media screen and (max-width: 768px) {
   h1, .h1 {
-	font-family: Signifier;
+	font-family: var(--font-serif);
     font-size: 50px;
     line-height: 62px;
   }
@@ -245,7 +314,8 @@ pre {
 #fh5co-main-nav {
   position: relative;
   padding-top: 1.2em;
-  font-family: SignifierThin;
+  font-family: var(--font-serif);
+  font-weight: 400;
 }
 #fh5co-main-nav #fh5co-nav {
   position: relative;
@@ -428,7 +498,8 @@ pre {
   display: block;
 }
 #fh5co-work .fh5co-work-item .fh5co-overlay-text h2 {
-	font-family: MontrealBold, MontrealMed, "Helvetica Neue", Arial, sans-serif;
+	font-family: var(--font-sans);
+	font-weight: 600;
 	text-shadow: var(--main-text-color) 0 1px 0;
   padding: 0 !important;
   margin: 0 !important;
@@ -438,7 +509,7 @@ pre {
 }
 
 #fh5co-work .fh5co-work-item .fh5co-overlay-text p {
-	font-family: MontrealMed;
+	font-family: var(--font-sans);
 	font-size: 24px;
 }
 
@@ -595,7 +666,8 @@ pre {
 }
 
 #fh5co-footer {
-	font-family: SignifierThin;
+	font-family: var(--font-serif);
+	font-weight: 400;
   padding-bottom: 1em;
 }
 @media screen and (max-width: 768px) {
@@ -686,7 +758,7 @@ pre {
 
 /* Buttons */
 .btn {
-  font-family: Signifier;
+  font-family: var(--font-serif);
   border-bottom: none !important;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -1225,16 +1297,17 @@ a > img.fh5co-align-center {
     max-width: 800px;
   }
   /* Titles and dates sized to keep every entry on a single line in the 770px
-     column. The size is set by the longest title, Ambient Canvas, which needs
-     705px at 26px against 616px of room; 22px brings it to 597px. The others
-     have 200px or more to spare. The date drops to 16px, which both buys back
-     width and reads as the secondary thing it is. */
+     column. Newsreader runs narrower than the Signifier it replaced, so the
+     longest title, Ambient Canvas, fits at 25px where it needed 22px before.
+     26px also fits but leaves it only 31px clear, which the Georgia fallback
+     would overrun; 25px gives about 50px. The date at 17px reads as the
+     secondary thing it is. */
   .page-speaking .fh5co-work-wrap h4 {
-    font-size: 22px;
-    line-height: 32px;
+    font-size: 25px;
+    line-height: 35px;
   }
   .page-speaking .fh5co-work-wrap h4 .pull-right {
-    font-size: 16px;
+    font-size: 17px;
     margin-left: 1.5em;
   }
 }
