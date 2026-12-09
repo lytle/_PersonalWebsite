@@ -1200,3 +1200,16 @@ a > img.fh5co-align-center {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+
+/* Portfolio grid: wider on large screens.
+   Bootstrap caps .container at 990px from 1200px up. Only the portfolio page
+   overrides it, and only from 992px, so the two-column phone and tablet
+   layouts are untouched. Every .container on the page widens together, so the
+   nav, headline and grid keep the same left edge. */
+@media (min-width: 992px) {
+  .page-portfolio .container {
+    width: 92%;
+    max-width: 1280px;
+  }
+}
