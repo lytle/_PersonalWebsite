@@ -1214,11 +1214,19 @@ a > img.fh5co-align-center {
   }
 }
 
-/* Speaking / Writing: same page frame as the portfolio page, and the entries
-   run the full width of it -- title on the left, date out at the right edge. */
-@media (min-width: 1200px) {
+/* Speaking / Writing: one column, sized for reading. At 20px type an 800px
+   container puts a line at roughly 72 characters, inside the comfortable
+   45-75 band; the full 1600px row was about 151. Title, date and prose all
+   share this width, so the date still sits at the right edge of the column.
+   Set from 992px rather than 1200px so the page never ends up wider on a
+   small laptop than on a large monitor. */
+@media (min-width: 992px) {
   .page-speaking .container {
-    width: 94%;
-    max-width: 1600px;
+    max-width: 800px;
+  }
+  /* reserve a gutter so a long title wraps before it reaches the date
+     instead of stopping a pixel short of it */
+  .page-speaking .fh5co-work-wrap h4 .pull-right {
+    margin-left: 1.5em;
   }
 }
