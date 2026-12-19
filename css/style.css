@@ -664,6 +664,26 @@ pre {
   background: var(--main-bg-color);
   border-radius: 999px;
 }
+/* A card with no project page behind it (the confidential project): it
+   lifts on hover like the rest but links nowhere, and its picture is a lock
+   on the site's dark green. */
+#fh5co-work .fh5co-card-confidential {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--main-bg-color);
+}
+#fh5co-work .fh5co-card-lock {
+  width: 96px;
+  height: 96px;
+}
+#fh5co-work .fh5co-card-confidential span {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  letter-spacing: 0.02em;
+}
 @media (prefers-reduced-motion: reduce) {
   #fh5co-work .fh5co-card,
   #fh5co-work .fh5co-card-preview {
@@ -682,6 +702,15 @@ pre {
    in the same type as the body text: gray label, dark value. Below it, the
    write-up runs wider on the left with pictures on the right; on phones they
    stack. */
+
+/* Same widening as the portfolio from 1200px, capped lower so the write-up
+   keeps a readable line length. */
+@media (min-width: 1200px) {
+  .page-project .container {
+    width: 94%;
+    max-width: 1400px;
+  }
+}
 
 /* The trailer (or still) and the facts share one card: media on top,
    facts along the bottom edge. */
@@ -767,6 +796,12 @@ pre {
   .page-project .fh5co-fact dd {
     font-size: 16px;
   }
+}
+
+/* Long button labels (the Exhibitions poster session) wrap on phones
+   instead of pushing the page sideways. */
+.page-project .btn-block {
+  white-space: normal;
 }
 
 /* "Project", "Images" and the other section headings: the same serif as
