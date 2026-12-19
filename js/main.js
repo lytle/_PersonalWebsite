@@ -29,6 +29,20 @@
 			}
 			evt.preventDefault();
 		});
+
+		// On phones, an in-page link (Contact) closes the open menu as it scrolls.
+		// Closing the menu first, then scrolling, keeps the collapse from
+		// cutting the scroll short.
+		$('#fh5co-nav a[href^="#"]').on('click', function(evt){
+			var target = document.getElementById(this.getAttribute('href').slice(1));
+			if ( !target || !$('#fh5co-main-nav').hasClass('active') ) return;
+			evt.preventDefault();
+			$('.js-fh5co-nav-toggle').trigger('click');
+			setTimeout(function(){
+				target.scrollIntoView();
+				history.replaceState(null, '', '#' + target.id);
+			}, 450);
+		});
 	};
 
 	var mobileMenuState = function() {

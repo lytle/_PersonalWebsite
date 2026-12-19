@@ -1050,6 +1050,11 @@ pre {
   font-family: var(--font-sans);
   padding: 64px 0 2em;
 }
+/* The nav's Contact link glides down to this section. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 #fh5co-footer .fh5co-contact {
   border-top: 1px solid var(--rule-color);
   padding-top: 56px;
