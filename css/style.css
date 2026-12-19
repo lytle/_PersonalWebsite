@@ -1,122 +1,145 @@
 :root {
-	--main-text-color: #0E1D15;
-	--main-bg-color: #fdf5ec;
-	--orange-accent: #262A81; /*C8D5BB*/
-	--red-accent: #FB8F8D;
-	--yellow-accent: #FFB004;
+	/* Cream and indigo. Every color on the site comes from this list.
+	   Text colors pass WCAG AA (4.5:1) on the ground, the cards and the tags. */
+	--main-bg-color: #fdf5ec;    /* ground: warm cream */
+	--card-color: #ffffff;       /* cards and the facts strip */
+	--main-text-color: #0E1D15;  /* ink: headings and body, 16:1 on cream */
+	--muted-color: #3b423e;      /* card descriptions, 9.6:1 */
+	--label-color: #5c625e;      /* labels, dates, footer, 5.8:1 */
+	--orange-accent: #262A81;    /* links (indigo; the name predates it), 11:1 */
+	--red-accent: #FB8F8D;       /* menu underline only: decoration, never text */
+	--rule-color: rgba(14, 29, 21, 0.14);  /* card borders and dividers */
 
-	--font-sans: Inter, 'Helvetica Neue', Arial, sans-serif;
-	--font-serif: Newsreader, Georgia, 'Times New Roman', serif;
+	/* Foundry Gothic: Franklin Gothic for headings and labels, Caslon for
+	   reading, both revivals of faces in ATF's 1923 specimen book. */
+	--font-sans: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+	--font-serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 20px;
   line-height: 30px;
   color: var(--main-text-color);
   background: var(--main-bg-color);
-  /* Inter is drawn for screen at its own default fit: 300 is too light to
-     hold a 20px paragraph, and the .05em tracking was there to open up Neue
-     Montreal. Both go back to what Inter wants. */
   font-weight: 400;
   letter-spacing: normal;
   font-optical-sizing: auto;
 }
 
 ::-webkit-selection {
-  color: #ffffff;
+  color: var(--main-bg-color);
   background: var(--main-text-color);
 }
 
 ::-moz-selection {
-  color: #ffffff;
+  color: var(--main-bg-color);
   background: var(--main-text-color);
 }
 
 ::selection {
-  color: #ffffff;
+  color: var(--main-bg-color);
   background: var(--main-text-color);
 }
 
 /* Fonts
 
-   Inter (Rasmus Andersson) and Newsreader (Production Type), both under the
-   SIL Open Font License, which permits self-hosting and redistribution.
-   Variable files: one download covers every weight, and the italics are
-   real italics rather than the browser slanting the roman.
+   Libre Franklin (Impallari Type, reviving ATF's Franklin Gothic, 1902) and
+   Libre Caslon Text (Impallari Type, reviving Caslon), both under the SIL
+   Open Font License, which permits self-hosting and redistribution. Libre
+   Franklin is variable, so one file covers every weight from 400 to 900;
+   Caslon comes as regular, bold and italic.
 
    Two subsets each. The latin file is all most visitors fetch; latin-ext
    only downloads if a page actually uses a character from its range. */
 
 @font-face {
-  font-family: Inter;
+  font-family: 'Libre Franklin';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
-  src: url(../fonts/inter-latin.woff2) format('woff2');
+  src: url(../fonts/librefranklin-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: Inter;
+  font-family: 'Libre Franklin';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
-  src: url(../fonts/inter-latin-ext.woff2) format('woff2');
+  src: url(../fonts/librefranklin-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: Inter;
+  font-family: 'Libre Franklin';
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
-  src: url(../fonts/inter-italic-latin.woff2) format('woff2');
+  src: url(../fonts/librefranklin-italic-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: Inter;
+  font-family: 'Libre Franklin';
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
-  src: url(../fonts/inter-italic-latin-ext.woff2) format('woff2');
+  src: url(../fonts/librefranklin-italic-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: Newsreader;
+  font-family: 'Libre Caslon Text';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
-  src: url(../fonts/newsreader-latin.woff2) format('woff2');
+  src: url(../fonts/librecaslontext-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: Newsreader;
+  font-family: 'Libre Caslon Text';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
-  src: url(../fonts/newsreader-latin-ext.woff2) format('woff2');
+  src: url(../fonts/librecaslontext-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: Newsreader;
-  font-style: italic;
-  font-weight: 200 800;
+  font-family: 'Libre Caslon Text';
+  font-style: normal;
+  font-weight: 700;
   font-display: swap;
-  src: url(../fonts/newsreader-italic-latin.woff2) format('woff2');
+  src: url(../fonts/librecaslontext-bold-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: Newsreader;
-  font-style: italic;
-  font-weight: 200 800;
+  font-family: 'Libre Caslon Text';
+  font-style: normal;
+  font-weight: 700;
   font-display: swap;
-  src: url(../fonts/newsreader-italic-latin-ext.woff2) format('woff2');
+  src: url(../fonts/librecaslontext-bold-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Libre Caslon Text';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/librecaslontext-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Libre Caslon Text';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/librecaslontext-italic-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -175,27 +198,27 @@ figure.fh5co-with-caption figcaption {
   font-style: italic;
   font-size: 14px;
   margin-bottom: 20px;
-  color: #7b7b7b;
+  color: var(--label-color);
 }
 
 h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
   margin: 0 0 20px 0;
   padding: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-optical-sizing: auto;
-  letter-spacing: -0.01em;
-  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-weight: 700;
   color: var(--main-text-color);
 }
 
 h1, .h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 60px;
   line-height: 72px;
 }
 @media screen and (max-width: 768px) {
   h1, .h1 {
-	font-family: var(--font-serif);
+	font-family: var(--font-sans);
     font-size: 50px;
     line-height: 62px;
   }
@@ -287,8 +310,8 @@ pre {
   overflow: auto;
   margin: 2rem 0;
   padding: 1rem 0.8rem 1rem 1.2rem;
-  color: #3f3b36;
-  border: 1px solid #ebebeb !important;
+  color: var(--main-text-color);
+  border: 1px solid var(--rule-color) !important;
   font: lighter 1.2rem/2rem Monaco,'MonacoRegular',monospace;
   background: url(../images/pre.png) repeat 0 -0.9rem;
   background-size: 1px 4rem;
@@ -314,8 +337,11 @@ pre {
 #fh5co-main-nav {
   position: relative;
   padding-top: 1.2em;
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 #fh5co-main-nav #fh5co-nav {
   position: relative;
@@ -382,7 +408,7 @@ pre {
   }
 }
 #fh5co-main-nav ul > li > a:hover, #fh5co-main-nav ul > li > a:active, #fh5co-main-nav ul > li > a:focus {
-  color: #7c7c7c;
+  color: var(--label-color);
   border-bottom: 2px solid var(--red-accent);
 }
 #fh5co-main-nav .fh5co-nav-call-to-action {
@@ -427,8 +453,9 @@ pre {
 }
 #fh5co-intro h1 {
   font-size: 64px;
-  color: #000000;
-  line-height: 0.8;
+  color: var(--main-text-color);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 @media screen and (max-width: 768px) {
   #fh5co-intro h1 {
@@ -525,7 +552,7 @@ pre {
   list-style: none;
   display: inline;
   font-size: 11px;
-  color: #7b7b7b;
+  color: var(--label-color);
 }
 #fh5co-work .fh5co-work-item .fh5co-overlay-text .fh5co-categories li::after {
   content: ",";
@@ -559,11 +586,11 @@ pre {
   display: flex;
   flex-direction: column;
   width: 100%;
-  background: #fff;
+  background: var(--card-color);
   color: var(--main-text-color);
   font-weight: 400;
-  border: 1px solid rgba(14, 29, 21, 0.14);
-  border-bottom: 1px solid rgba(14, 29, 21, 0.14) !important;
+  border: 1px solid var(--rule-color);
+  border-bottom: 1px solid var(--rule-color) !important;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 1px 2px rgba(14, 29, 21, 0.06);
@@ -572,7 +599,7 @@ pre {
 #fh5co-work .fh5co-card:hover,
 #fh5co-work .fh5co-card:focus-visible {
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(14, 29, 21, 0.14);
+  box-shadow: 0 14px 30px var(--rule-color);
   outline: none;
 }
 #fh5co-work .fh5co-card-media {
@@ -610,7 +637,7 @@ pre {
   border-style: solid;
   border-width: 8px 0 8px 13px;
   border-color: transparent transparent transparent #fff;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 1px 2px rgba(14, 29, 21, 0.6));
   transition: opacity 0.2s ease;
 }
 #fh5co-work .fh5co-card.is-previewing .fh5co-card-media[data-preview]::after {
@@ -627,23 +654,26 @@ pre {
   font-weight: 700;
   font-size: 24px;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin: 0 0 6px;
   padding: 0;
   color: var(--main-text-color);
 }
 #fh5co-work .fh5co-card-role {
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   line-height: 1.45;
-  margin: 0;
-  font-weight: 600;
+  margin: 2px 0 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--main-text-color);
 }
 #fh5co-work .fh5co-card-desc {
   font-size: 16px;
   line-height: 1.6;
   margin: 14px 0 0;
-  color: #3b423e;
+  color: var(--muted-color);
 }
 #fh5co-work .fh5co-card-tags {
   display: flex;
@@ -657,10 +687,11 @@ pre {
 #fh5co-work .fh5co-card-tags li {
   margin: 0;
   padding: 3px 10px;
+  font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.5;
   font-weight: 500;
-  color: #3b423e;
+  color: var(--muted-color);
   background: var(--main-bg-color);
   border-radius: 999px;
 }
@@ -680,9 +711,11 @@ pre {
   height: 96px;
 }
 #fh5co-work .fh5co-card-confidential span {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 @media (prefers-reduced-motion: reduce) {
   #fh5co-work .fh5co-card,
@@ -716,8 +749,8 @@ pre {
    facts along the bottom edge. */
 .page-project .fh5co-project-hero {
   margin: 10px 0 50px;
-  background: #fff;
-  border: 1px solid rgba(14, 29, 21, 0.14);
+  background: var(--card-color);
+  border: 1px solid var(--rule-color);
   border-radius: 16px;
   box-shadow: 0 1px 2px rgba(14, 29, 21, 0.06);
   overflow: hidden;
@@ -744,7 +777,7 @@ pre {
   /* Each box takes its content's width, then shares what's left. */
   display: flex;
   margin: 0;
-  border-top: 1px solid rgba(14, 29, 21, 0.14);
+  border-top: 1px solid var(--rule-color);
 }
 .page-project .fh5co-fact {
   flex: 1 1 auto;
@@ -765,7 +798,12 @@ pre {
 }
 .page-project .fh5co-fact dt {
   margin-bottom: 2px;
-  color: #6b716d;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--label-color);
 }
 .page-project .fh5co-fact dd {
   color: var(--main-text-color);
@@ -792,7 +830,9 @@ pre {
     flex: 0 0 96px;
     margin: 0;
   }
-  .page-project .fh5co-fact dt,
+  .page-project .fh5co-fact dt {
+    font-size: 12px;
+  }
   .page-project .fh5co-fact dd {
     font-size: 16px;
   }
@@ -804,15 +844,15 @@ pre {
   white-space: normal;
 }
 
-/* "Project", "Images" and the other section headings: the same serif as
-   the page title, a step smaller than the site's default h4. */
+/* "Project", "Images" and the other section headings: the same Franklin
+   as the page title, a step smaller than the site's default h4. */
 .page-project #fh5co-work h4 {
   margin: 0 0 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 26px;
   line-height: 1.25;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-transform: none;
   color: var(--main-text-color);
 }
@@ -886,7 +926,7 @@ pre {
   text-decoration: none;
 }
 .fh5co-nav-toggle.active i::before, .fh5co-nav-toggle.active i::after {
-  background: #2e2e2e;
+  background: var(--main-text-color);
 }
 .fh5co-nav-toggle:hover, .fh5co-nav-toggle:focus, .fh5co-nav-toggle:active {
   outline: none;
@@ -897,17 +937,17 @@ pre {
   display: inline-block;
   width: 25px;
   height: 3px;
-  color: #252525;
+  color: var(--main-text-color);
   text-transform: uppercase;
   text-indent: -55px;
-  background: #252525;
+  background: var(--main-text-color);
   transition: all .2s ease-out;
 }
 .fh5co-nav-toggle i::before, .fh5co-nav-toggle i::after {
   content: '';
   width: 25px;
   height: 3px;
-  background: #252525;
+  background: var(--main-text-color);
   position: absolute;
   left: 0;
   transition: all .2s ease-out;
@@ -991,18 +1031,18 @@ pre {
 }
 .fh5co-sidebar-nav .fh5co-sidebar-nav-desc {
   font-size: 14px;
-  color: #ccc !important;
+  color: var(--rule-color) !important;
   line-height: 20px;
   display: block;
   cursor: pointer;
 }
 .fh5co-sidebar-nav a:hover .fh5co-sidebar-nav-desc {
-  color: #2e2e2e !important;
+  color: var(--main-text-color) !important;
 }
 
 #fh5co-footer {
-	font-family: var(--font-serif);
-	font-weight: 400;
+	font-family: var(--font-sans);
+	font-weight: 600;
   padding-bottom: 1em;
 }
 @media screen and (max-width: 768px) {
@@ -1028,12 +1068,12 @@ pre {
   }
 }
 #fh5co-footer .fh5co-footer-social li a {
-  color: #7c7c7c;
+  color: var(--label-color);
   padding: 4px 0;
   margin: 0 10px 0 0;
 }
 #fh5co-footer .fh5co-copyright {
-  color: #7b7b7b;
+  color: var(--label-color);
   font-size: 15px;
 }
 
@@ -1093,7 +1133,7 @@ pre {
 
 /* Buttons */
 .btn {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   border-bottom: none !important;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -1142,61 +1182,30 @@ pre {
 }
 
 .btn-primary {
-  background: #1d2dfd;
-  border: 2px solid #1d2dfd;
+  background: var(--orange-accent);
+  border: 2px solid var(--orange-accent);
 }
 .btn-primary:hover, .btn-primary:active, .btn-primary:focus {
-  background: #0213f4;
+  background: var(--main-text-color);
 }
 
-.btn-success {
-  background: #00e195;
-  border: 2px solid #00e195;
-}
-.btn-success:hover, .btn-success:active, .btn-success:focus {
-  background: #00bd7d;
-}
 
-.btn-danger {
-  background: #e02745;
-  border: 2px solid #e02745;
-}
-.btn-danger:hover, .btn-danger:active, .btn-danger:focus {
-  background: #c71d38;
-}
 
-.btn-info {
-  background: #0bbff2;
-  border: 2px solid #0bbff2;
-}
-.btn-info:hover, .btn-info:active, .btn-info:focus {
-  background: #09a4d0;
-}
 
-.btn-warning {
-  background: #ffd042;
-  border: 2px solid #ffd042;
-}
-.btn-warning:hover, .btn-warning:active, .btn-warning:focus {
-  background: #ffc71e;
-}
 
 .btn-primary,
 .btn-success,
 .btn-info,
 .btn-warning,
-.btn-danger {
-  border-color: transparent;
-}
 
 .form-control {
   box-shadow: none !important;
-  border: 2px solid #ccc;
+  border: 2px solid var(--rule-color);
 }
 .form-control:hover, .form-control:focus, .form-control:active {
   outline: none;
   box-shadow: none !important;
-  border: 2px solid #1d2dfd;
+  border: 2px solid var(--orange-accent);
 }
 
 .fh5co-spacer {
@@ -1269,7 +1278,7 @@ pre {
   line-height: 26px;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #ccc;
+  color: var(--rule-color);
 }
 .fh5co-uppercase-heading-sm.with-border {
   position: relative;
@@ -1281,7 +1290,7 @@ pre {
   left: 0;
   width: 30px;
   height: 2px;
-  background: #1d2dfd;
+  background: var(--orange-accent);
 }
 
 .form-group {
@@ -1293,7 +1302,7 @@ pre {
 }
 
 .fh5co-call-to-action {
-  background-color: #1d2dfd;
+  background-color: var(--orange-accent);
   background-size: cover;
   background-attachment: fixed;
   position: relative;
@@ -1318,7 +1327,7 @@ pre {
   top: 0;
   bottom: 0;
   position: absolute;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(14, 29, 21, 0.5);
 }
 .fh5co-call-to-action .fh5co-call-to-action-wrap {
   position: relative;
@@ -1345,7 +1354,7 @@ pre {
   cursor: pointer;
 }
 .fh5co-accordion .panel-heading .accordion-toggle {
-  color: #1d2dfd;
+  color: var(--orange-accent);
 }
 .fh5co-accordion .panel-heading .accordion-toggle:after {
   font-family: 'themify';
@@ -1357,14 +1366,14 @@ pre {
   line-height: 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #2e2e2e !important;
+  color: var(--main-text-color) !important;
   position: absolute;
   content: "\e622";
   right: 15px;
   top: 16px;
 }
 .fh5co-accordion .panel-heading.collapsed .accordion-toggle {
-  color: #2e2e2e !important;
+  color: var(--main-text-color) !important;
 }
 .fh5co-accordion .panel-heading.collapsed .accordion-toggle:after {
   font-family: 'themify';
@@ -1376,7 +1385,7 @@ pre {
   line-height: 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #2e2e2e !important;
+  color: var(--main-text-color) !important;
   position: absolute;
   content: "\e61a";
   right: 15px;
@@ -1446,7 +1455,7 @@ a > img.fh5co-align-center {
 }
 
 .resp-tab-active {
-  color: #1d2dfd;
+  color: var(--orange-accent);
 }
 
 .resp-tabs-list li {
@@ -1493,7 +1502,7 @@ a > img.fh5co-align-center {
   padding: 1em 2em;
 }
 .fh5co-pricing-table-1 .fh5co-pricing-table-item .fh5co-pricing-table-item-heading {
-  background: #1d2dfd;
+  background: var(--orange-accent);
 }
 .fh5co-pricing-table-1 .fh5co-pricing-table-item .fh5co-pricing-table-item-heading h3 {
   font-size: 70px;
@@ -1517,11 +1526,11 @@ a > img.fh5co-align-center {
   text-transform: uppercase;
 }
 .fh5co-pricing-table-1 .fh5co-pricing-table-item.fh5co-best-offer .fh5co-pricing-table-item-heading {
-  background: #1d2dfd;
+  background: var(--orange-accent);
   color: #ffffff;
 }
 .fh5co-pricing-table-1 .fh5co-pricing-table-item .fh5co-pricing-table-item-body {
-  border: 2px solid #ccc;
+  border: 2px solid var(--rule-color);
   border-top: none;
 }
 .fh5co-pricing-table-1 .fh5co-pricing-table-item .fh5co-pricing-table-item-body ul {
@@ -1534,7 +1543,7 @@ a > img.fh5co-align-center {
   margin: 0 0 10px 0;
 }
 .fh5co-pricing-table-1 .fh5co-pricing-table-item.fh5co-best-offer .fh5co-pricing-table-item-body {
-  border: 2px solid #1d2dfd;
+  border: 2px solid var(--orange-accent);
   border-top: none;
 }
 
@@ -1581,7 +1590,7 @@ a > img.fh5co-align-center {
   line-height: 26px;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #7b7b7b;
+  color: var(--label-color);
 }
 
 /*# sourceMappingURL=style.css.map */
@@ -1610,13 +1619,11 @@ a > img.fh5co-align-center {
     max-width: 800px;
   }
   /* Titles and dates sized to keep every entry on a single line in the 770px
-     column. Newsreader runs narrower than the Signifier it replaced, so the
-     longest title, Ambient Canvas, fits at 25px where it needed 22px before.
-     26px also fits but leaves it only 31px clear, which the Georgia fallback
-     would overrun; 25px gives about 50px. The date at 17px reads as the
-     secondary thing it is. */
+     column. Libre Franklin runs wider than the Newsreader before it, so the
+     longest title, Ambient Canvas, needs 22px to clear its date. The date at
+     17px reads as the secondary thing it is. */
   .page-speaking .fh5co-work-wrap h4 {
-    font-size: 25px;
+    font-size: 22px;
     line-height: 35px;
   }
   .page-speaking .fh5co-work-wrap h4 .pull-right {
