@@ -1,6 +1,13 @@
 # Migration notes: kept local so they aren't published or served at chancelytle.com
 MIGRATION.md
 
+# Shortcuts to full-quality source videos and notes on how each hover clip
+# was cut from them: local reference only, never published
+_sources/
+
+# Claude Code's local settings and preview server config
+.claude/
+
 # HostGator leftovers
 error_log
 cgi-bin/

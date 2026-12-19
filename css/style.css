@@ -533,6 +533,306 @@ pre {
 #fh5co-work .fh5co-work-item .fh5co-overlay-text .fh5co-categories li:last-child::after {
   content: "";
 }
+/* Portfolio cards
+
+   Each project is a card: a picture on top, then title, role, one line of
+   what it was, and tags. Company and year live on the project page.
+
+   A card whose media box carries data-preview="path.mp4" (or .webm / .gif)
+   swaps the still for that clip while hovered or focused; js/main.js loads
+   it only on first hover. */
+
+#fh5co-work .fh5co-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+/* Bootstrap's clearfix pseudo-elements would become flex items. */
+#fh5co-work .fh5co-card-grid::before,
+#fh5co-work .fh5co-card-grid::after {
+  display: none;
+}
+#fh5co-work .fh5co-card-wrap {
+  display: flex;
+  margin-bottom: 30px;
+}
+#fh5co-work .fh5co-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #fff;
+  color: var(--main-text-color);
+  font-weight: 400;
+  border: 1px solid rgba(14, 29, 21, 0.14);
+  border-bottom: 1px solid rgba(14, 29, 21, 0.14) !important;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(14, 29, 21, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#fh5co-work .fh5co-card:hover,
+#fh5co-work .fh5co-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(14, 29, 21, 0.14);
+  outline: none;
+}
+#fh5co-work .fh5co-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--main-text-color);
+}
+#fh5co-work .fh5co-card-media img,
+#fh5co-work .fh5co-card-media .fh5co-card-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  margin: 0;
+  float: none;
+}
+#fh5co-work .fh5co-card-media .fh5co-card-preview {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+#fh5co-work .fh5co-card.is-previewing .fh5co-card-preview {
+  opacity: 1;
+}
+/* A small play mark tells visitors the picture moves. */
+#fh5co-work .fh5co-card-media[data-preview]::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  transition: opacity 0.2s ease;
+}
+#fh5co-work .fh5co-card.is-previewing .fh5co-card-media[data-preview]::after {
+  opacity: 0;
+}
+#fh5co-work .fh5co-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+#fh5co-work .fh5co-card-body h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--main-text-color);
+}
+#fh5co-work .fh5co-card-role {
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 0;
+  font-weight: 600;
+  color: var(--main-text-color);
+}
+#fh5co-work .fh5co-card-desc {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+  color: #3b423e;
+}
+#fh5co-work .fh5co-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 18px 0 0;
+  list-style: none;
+  letter-spacing: normal;
+}
+#fh5co-work .fh5co-card-tags li {
+  margin: 0;
+  padding: 3px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #3b423e;
+  background: var(--main-bg-color);
+  border-radius: 999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #fh5co-work .fh5co-card,
+  #fh5co-work .fh5co-card-preview {
+    transition: none;
+  }
+  #fh5co-work .fh5co-card:hover,
+  #fh5co-work .fh5co-card:focus-visible {
+    transform: none;
+  }
+}
+
+/* Project pages
+
+   The trailer and its facts strip (role, platform, team size, when) sit in
+   one white, softly bordered card like the portfolio cards, with the facts
+   in the same type as the body text: gray label, dark value. Below it, the
+   write-up runs wider on the left with pictures on the right; on phones they
+   stack. */
+
+/* The trailer (or still) and the facts share one card: media on top,
+   facts along the bottom edge. */
+.page-project .fh5co-project-hero {
+  margin: 10px 0 50px;
+  background: #fff;
+  border: 1px solid rgba(14, 29, 21, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(14, 29, 21, 0.06);
+  overflow: hidden;
+}
+.page-project .fh5co-project-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--main-text-color);
+}
+.page-project .fh5co-project-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.page-project .fh5co-project-still {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.page-project .fh5co-project-facts {
+  /* Each box takes its content's width, then shares what's left. */
+  display: flex;
+  margin: 0;
+  border-top: 1px solid rgba(14, 29, 21, 0.14);
+}
+.page-project .fh5co-fact {
+  flex: 1 1 auto;
+  padding: 18px 22px;
+  border-left: 1px solid rgba(14, 29, 21, 0.1);
+}
+.page-project .fh5co-fact:first-child {
+  border-left: none;
+}
+.page-project .fh5co-fact dt,
+.page-project .fh5co-fact dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.page-project .fh5co-fact dt {
+  margin-bottom: 2px;
+  color: #6b716d;
+}
+.page-project .fh5co-fact dd {
+  color: var(--main-text-color);
+}
+/* Narrow screens: one fact per line, label on the left, value on the right. */
+@media screen and (max-width: 768px) {
+  .page-project .fh5co-project-hero {
+    margin-bottom: 36px;
+  }
+  .page-project .fh5co-project-facts {
+    flex-direction: column;
+  }
+  .page-project .fh5co-fact {
+    display: flex;
+    gap: 16px;
+    padding: 12px 18px;
+    border-left: none;
+    border-top: 1px solid rgba(14, 29, 21, 0.1);
+  }
+  .page-project .fh5co-fact:first-child {
+    border-top: none;
+  }
+  .page-project .fh5co-fact dt {
+    flex: 0 0 96px;
+    margin: 0;
+  }
+  .page-project .fh5co-fact dt,
+  .page-project .fh5co-fact dd {
+    font-size: 16px;
+  }
+}
+
+/* "Project", "Images" and the other section headings: the same serif as
+   the page title, a step smaller than the site's default h4. */
+.page-project #fh5co-work h4 {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--main-text-color);
+}
+.page-project #fh5co-work h4:not(:first-child) {
+  margin-top: 20px;
+}
+.page-project .fh5co-project-text {
+  padding-right: 40px;
+}
+.page-project .fh5co-project-text p,
+.page-project .fh5co-project-text li {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.page-project .fh5co-project-text p {
+  margin: 0 0 20px;
+}
+/* The template's spacer blocks would double the paragraph gaps here. */
+.page-project .fh5co-project-text .fh5co-spacer {
+  display: none;
+}
+.page-project #fh5co-work .fh5co-project-text ul {
+  margin: -6px 0 24px;
+  padding-left: 22px;
+  letter-spacing: normal;
+}
+.page-project #fh5co-work .fh5co-project-text li {
+  margin-top: 6px;
+}
+.page-project .fh5co-project-text img,
+.page-project .fh5co-project-text video,
+.page-project .fh5co-project-media img,
+.page-project .fh5co-project-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 20px;
+  border-radius: 12px;
+}
+.page-project .fh5co-project-text .video-con,
+.page-project .fh5co-project-media .video-con {
+  margin-bottom: 24px;
+  border-radius: 12px;
+}
+@media screen and (max-width: 768px) {
+  .page-project .fh5co-project-text {
+    padding-right: 15px;
+    margin-bottom: 20px;
+  }
+  .page-project .fh5co-project-text p,
+  .page-project .fh5co-project-text li {
+    font-size: 17px;
+  }
+}
+
 #fh5co-work ul {
 	margin-left: 0.25em;
   letter-spacing: 0.04em;
@@ -1098,28 +1398,6 @@ a > img.fh5co-align-center {
   display: block;
   margin-left: auto;
   margin-right: auto;
-}
-
-.fh5co-gotop {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  display: none;
-  color: #ffffff !important;
-  background: rgba(0, 0, 0, 0.5);
-  padding: 10px;
-  border-radius: 6px;
-  z-index: 18;
-}
-.fh5co-gotop > i {
-  position: relative;
-  display: block;
-  font-size: 20px;
-  /*-webkit-transform: rotate(90deg);
-  -moz-transform: rotate(90deg);
-  -ms-transform: rotate(90deg);
-  -o-transform: rotate(90deg);
-  transform: rotate(90deg);*/
 }
 
 /* Easy Rsponsive Tabs */

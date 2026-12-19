@@ -1,93 +1,93 @@
+// Site script: mobile menu, View All on the portfolio, and hover previews on
+// the portfolio cards. Needs only jQuery.
 ;(function () {
-	
+
 	'use strict';
 
-	// iPad and iPod detection	
-	var isiPad = function(){
-	  return (navigator.platform.indexOf("iPad") != -1);
-	};
-
-	var isiPhone = function(){
-	    return (
-	      (navigator.platform.indexOf("iPhone") != -1) || 
-	      (navigator.platform.indexOf("iPod") != -1)
-	    );
-	};
-
-	
-	// Fast Click for ( Mobiles/Tablets )
-	var mobileFastClick = function() {
-		if ( isiPad() && isiPhone()) {
-			FastClick.attach(document.body);
-		}
-	};
-
+	// Fade the menu items in (or out) one after another.
 	var menuAnimate = function(o, margin, duration, mul) {
-		var navLi = $('#fh5co-nav > ul > li'), 
-			ktemp = 0;
-		navLi.each( function(k){
+		$('#fh5co-nav > ul > li').each(function(k){
 			var el = $(this);
 			setTimeout(function() {
-				el.velocity(
-					{ opacity: o, marginRight: margin }, 
-					{ duration: duration }
-				);
-			},  k * mul );
-			ktemp = k;
+				el.stop().animate({ opacity: o, marginRight: margin }, duration);
+			}, k * mul);
 		});
-		
-		console.log(ktemp);
-		setTimeout(function(){
-			$('.js-fh5co-nav-call-to-action').velocity(
-				{ opacity: o, marginRight: margin }, 
-				{ duration: duration }
-			);
-		}, ktemp+1 * mul );
-		
-		
 	};
 
 	var burgerMenu = function() {
-		$('body').on('click', '.js-fh5co-nav-toggle', function(){
-			$('#fh5co-nav > ul > li, .js-fh5co-nav-call-to-action').css({ marginRight: -50, opacity: 0 });
+		$('body').on('click', '.js-fh5co-nav-toggle', function(evt){
+			$('#fh5co-nav > ul > li').css({ marginRight: -50, opacity: 0 });
 			$(this).toggleClass('active');
-			
+
 			var mainNav = $('#fh5co-main-nav');
 			mainNav.slideToggle(400).toggleClass('active');
-			
 
 			if ( mainNav.hasClass('active') ) {
-				menuAnimate(1, 0, 400, 200);	
+				menuAnimate(1, 0, 400, 200);
 			} else {
-				menuAnimate(0, -50, 1, 0);	
+				menuAnimate(0, -50, 1, 0);
 			}
-
+			evt.preventDefault();
 		});
 	};
 
 	var mobileMenuState = function() {
 		if ( $(window).width() > 768 ) {
 			$('#fh5co-main-nav').removeClass('active').show();
-			$('#fh5co-nav > ul > li, .js-fh5co-nav-call-to-action').attr('style', '');
+			$('#fh5co-nav > ul > li').attr('style', '');
 		} else {
 			$('.js-fh5co-nav-toggle').removeClass('active');
 			$('#fh5co-main-nav').hide();
 		}
 	};
 
-	var imgHover = function(){
-		$('.js-fh5co-work-item').mouseenter(function(){
-			if ( $(window).width() > 768 ) {
-				$(this).find('.js-fh5co-overlay-bg, .js-fh5co-overlay-text').stop().animate({
-					opacity: 1
-				});
-			}
-		}).mouseleave(function(){
-			if ( $(window).width() > 768 ) {
-				$(this).find('.js-fh5co-overlay-bg, .js-fh5co-overlay-text').stop().animate({
-					opacity: 0
-				});
-			}
+	// Portfolio cards: a media box with data-preview="clip.mp4" (or .webm,
+	// .gif) plays that clip over the still while the card is hovered or
+	// focused. The clip is only fetched the first time, so the page stays
+	// light for visitors who never hover.
+	var cardPreview = function() {
+		var reduceMotion = window.matchMedia &&
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if ( reduceMotion ) return;
+
+		$('.js-fh5co-card').each(function(){
+			var $card = $(this),
+				$media = $card.find('.fh5co-card-media[data-preview]');
+			if ( !$media.length ) return;
+
+			var src = $media.attr('data-preview'),
+				isVideo = /\.(mp4|webm|mov)$/i.test(src),
+				el = null;
+
+			var start = function() {
+				if ( !el ) {
+					if ( isVideo ) {
+						el = document.createElement('video');
+						el.muted = true;
+						el.loop = true;
+						el.playsInline = true;
+						el.setAttribute('aria-hidden', 'true');
+					} else {
+						el = document.createElement('img');
+						el.alt = '';
+					}
+					el.className = 'fh5co-card-preview';
+					el.src = src;
+					$media.append(el);
+				}
+				if ( isVideo ) {
+					el.currentTime = 0;
+					var p = el.play();
+					if ( p && p.catch ) p.catch(function(){});
+				}
+				$card.addClass('is-previewing');
+			};
+			var stop = function() {
+				$card.removeClass('is-previewing');
+				if ( el && isVideo ) el.pause();
+			};
+
+			$card.on('mouseenter focus', start).on('mouseleave blur', stop);
 		});
 	};
 
@@ -96,145 +96,28 @@
 			
 			var $this = $(this);
 			$this.toggleClass('active');
-			setTimeout(function(){
-				$('.js-fh5co-more-works').slideToggle(400);
-				if ( $this.hasClass('active') ) {
-					$this.find('.js-fh5co-view-text').text('View Less');
-				} else {
-					$this.find('.js-fh5co-view-text').text('View All');
-				}
-			}, 500);
+			$('.js-fh5co-more-works').stop(true, true).slideToggle(400);
+			if ( $this.hasClass('active') ) {
+				$this.find('.js-fh5co-view-text').text('View Less');
+			} else {
+				$this.find('.js-fh5co-view-text').text('View All');
+			}
 
 			evt.preventDefault();
 
 		})
 	};
 
-	
-
-
-
-	// Easy Repsonsive Tabs
-	var responsiveTabs = function(){
-		$('#fh5co-tab-feature').easyResponsiveTabs({
-	      type: 'default',
-	      width: 'auto', 
-	      fit: true, 
-	      inactive_bg: '',
-	      active_border_color: '',
-	      active_content_border_color: '',
-	      closed: 'accordion',
-	      tabidentify: 'hor_1'
-	            
-	    });
-	    $('#fh5co-tab-feature-center').easyResponsiveTabs({
-	      type: 'default',
-	      width: 'auto',
-	      fit: true, 
-	      inactive_bg: '',
-	      active_border_color: '',
-	      active_content_border_color: '',
-	      closed: 'accordion', 
-	      tabidentify: 'hor_1' 
-	      
-	    });
-	    $('#fh5co-tab-feature-vertical').easyResponsiveTabs({
-	      type: 'vertical',
-	      width: 'auto',
-	      fit: true,
-	      inactive_bg: '',
-	      active_border_color: '',
-	      active_content_border_color: '',
-	      closed: 'accordion',
-	      tabidentify: 'hor_1'
-	    });
-	};
-
-	// Owl Carousel
-	var owlCrouselFeatureSlide = function() {
-		var owl = $('.owl-carousel');
-		owl.owlCarousel({
-			items: 1,
-		    loop: true,
-		    margin: 0,
-		    responsiveClass: true,
-		    nav: true,
-		    dots: true,
-		    smartSpeed: 500,
-		    navText: [
-		      "<i class='ti-arrow-left owl-direction'></i>",
-		      "<i class='ti-arrow-right owl-direction'></i>"
-	     	]
-		});
-	};
-
-	var testimonialCarousel = function(){
-		var owl = $('.owl-carousel-fullwidth');
-		owl.owlCarousel({
-			items: 1,
-		    loop: true,
-		    margin: 0,
-		    responsiveClass: true,
-		    nav: false,
-		    dots: true,
-		    smartSpeed: 500,
-		    autoHeight: true
-		});
-	};
-
-	// MagnificPopup
-	var magnifPopup = function() {
-		$('.image-popup').magnificPopup({
-			type: 'image',
-		  gallery:{
-		    enabled:true
-		  }
-		});
-	};
-
-	// Smooth Scroll Top
-	var sScrollTop = function () {
-
-		$(window).scroll(function(){
-			if ($(window).scrollTop() > 100 ) {
-				$('.fh5co-gotop').show();
-			} else {
-				$('.fh5co-gotop').hide();
-			}
-		});
-		$('.fh5co-gotop').click(function(event){
-
-		    $('html, body').animate({
-		        scrollTop: 0
-		    }, 500);
-
-		    event.preventDefault();
-		    return false;
-		});
-	};
-
 	var wResize = function() {
 		mobileMenuState();
-		imgHover();
-		$(window).resize(function(){
-			mobileMenuState();
-			imgHover();
-		});
-
+		$(window).resize(mobileMenuState);
 	};
-	
 
 	$(function(){
 		burgerMenu();
-		mobileFastClick();
-		responsiveTabs();
-		magnifPopup();
-		owlCrouselFeatureSlide();
-		testimonialCarousel();
-		sScrollTop();
 		wResize();
 		viewWorks();
+		cardPreview();
 	});
-
 
 }());
